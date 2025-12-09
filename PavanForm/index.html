@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Application / Registration Form</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Student Registration Portal</h1>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-container">
+            <section class="form-header">
+                <h2>Online Application / Registration Form</h2>
+                <p>Please fill out all required fields to complete your registration.</p>
+            </section>
+
+            <form id="applicationForm" method="POST" action="process.php" enctype="multipart/form-data">
+                
+                <!-- Personal Details Section -->
+                <section class="form-section">
+                    <h3>1. Personal Details</h3>
+                    
+                    <div class="form-group">
+                        <label for="full_name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="full_name" name="full_name" required>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email ID <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth <span class="required">*</span></label>
+                        <input type="date" id="dob" name="dob" required>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="Male" required>
+                                <span>Male</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="Female" required>
+                                <span>Female</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="Other" required>
+                                <span>Other</span>
+                            </label>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                </section>
+
+                <!-- Address Details Section -->
+                <section class="form-section">
+                    <h3>2. Address Details</h3>
+                    
+                    <div class="form-group">
+                        <label for="address1">Address Line 1 <span class="required">*</span></label>
+                        <input type="text" id="address1" name="address1" required>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address2">Address Line 2</label>
+                        <input type="text" id="address2" name="address2">
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City <span class="required">*</span></label>
+                        <input type="text" id="city" name="city" required>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State <span class="required">*</span></label>
+                        <input type="text" id="state" name="state" required>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pincode">Pincode <span class="required">*</span></label>
+                        <input type="text" id="pincode" name="pincode" required>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="country">Country <span class="required">*</span></label>
+                        <select id="country" name="country" required>
+                            <option value="">Select Country</option>
+                            <option value="India">India</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <span class="error-message"></span>
+                    </div>
+                </section>
+
+                <!-- Application Details Section -->
+                <section class="form-section">
+                    <h3>3. Application Details</h3>
+                    
+                    <div class="form-group">
+                        <label for="course">Course / Program Applying For <span class="required">*</span></label>
+                        <select id="course" name="course" required>
+                            <option value="">Select Course</option>
+                            <option value="B.E. Computer Science">B.E. Computer Science</option>
+                            <option value="B.E. Information Science">B.E. Information Science</option>
+                            <option value="B.E. Electronics & Communication">B.E. Electronics & Communication</option>
+                            <option value="B.E. Mechanical">B.E. Mechanical</option>
+                        </select>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mode of Study <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="mode" value="Full-time" required>
+                                <span>Full-time</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="mode" value="Part-time" required>
+                                <span>Part-time</span>
+                            </label>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Skills <span class="required">*</span></label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skills[]" value="C Programming">
+                                <span>C Programming</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skills[]" value="Java">
+                                <span>Java</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skills[]" value="Python">
+                                <span>Python</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skills[]" value="Web Development">
+                                <span>Web Development</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skills[]" value="Data Structures">
+                                <span>Data Structures</span>
+                            </label>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                </section>
+
+                <!-- Other Information Section -->
+                <section class="form-section">
+                    <h3>4. Other Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="photo">Upload Photo</label>
+                        <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png">
+                        <span class="error-message"></span>
+                        <small>Accepted formats: JPG, JPEG, PNG</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">Short Bio / Statement of Purpose <span class="required">*</span></label>
+                        <textarea id="bio" name="bio" rows="5" required></textarea>
+                        <span class="error-message"></span>
+                        <small>Minimum 20 characters required</small>
+                    </div>
+                </section>
+
+                <!-- Action Buttons -->
+                <section class="form-actions">
+                    <button type="submit" id="submitBtn" class="btn btn-primary">Submit Application</button>
+                    <button type="reset" id="resetBtn" class="btn btn-secondary">Clear Form</button>
+                </section>
+
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Student Registration Portal. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
